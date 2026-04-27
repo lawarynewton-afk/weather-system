@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: url('https://images.unsplash.com/photo-1501630834273-4b5604d2ee31') no-repeat center/cover;
+    color: white;
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: -2;
+}
+
+/* Rain */
+.rain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.drop {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: rgba(255,255,255,0.6);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+.container {
+    padding: 20px;
+}
+
+/* Search */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-box input, .search-box select {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 100%;
+}
+
+/* UI */
+.temp { font-size: 60px; font-weight: bold; }
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 20px;
+    margin-top: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="rain" id="rain"></div>
+
+<div class="container">
+
+    <!-- 🔍 SEARCH -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search city/state...">
+        
+        <select id="stateSelect">
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunachal Pradesh</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Chhattisgarh</option>
+            <option>Goa</option>
+            <option>Gujarat</option>
+            <option>Haryana</option>
+            <option>Himachal Pradesh</option>
+            <option>Jharkhand</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Madhya Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Manipur</option>
+            <option>Meghalaya</option>
+            <option>Mizoram</option>
+            <option>Nagaland</option>
+            <option>Odisha</option>
+            <option>Punjab</option>
+            <option>Rajasthan</option>
+            <option>Sikkim</option>
+            <option>Tamil Nadu</option>
+            <option>Telangana</option>
+            <option>Tripura</option>
+            <option>Uttar Pradesh</option>
+            <option>Uttarakhand</option>
+            <option>West Bengal</option>
+        </select>
+    </div>
+
+    <!-- WEATHER -->
+    <h2 id="location">📍 Panikhaiti</h2>
+    <div class="temp" id="temp">21°</div>
+    <p id="desc">Rain Shower</p>
+
+    <!-- INFO -->
+    <div class="grid">
+        <div class="box">Humidity: <span id="humidity">97%</span></div>
+        <div class="box">Wind: <span id="wind">6 km/h</span></div>
+        <div class="box">Pressure: <span id="pressure">1006 mb</span></div>
+        <div class="box">Visibility: <span id="visibility">9.6 km</span></div>
+    </div>
+
+</div>
+
+<script>
+// 🌧️ Rain
+function createRain() {
+    const rain = document.getElementById('rain');
+    for (let i = 0; i < 120; i++) {
+        let drop = document.createElement('div');
+        drop.classList.add('drop');
+        drop.style.left = Math.random() * window.innerWidth + 'px';
+        drop.style.animationDuration = (0.5 + Math.random()) + 's';
+        rain.appendChild(drop);
+    }
+}
+createRain();
+
+// 📊 Fake weather generator (demo)
+function updateWeather(place) {
+    document.getElementById("location").innerText = "📍 " + place;
+
+    let temp = Math.floor(Math.random() * 15) + 20;
+    let humidity = Math.floor(Math.random() * 40) + 60;
+    let wind = Math.floor(Math.random() * 10) + 2;
+
+    document.getElementById("temp").innerText = temp + "°";
+    document.getElementById("humidity").innerText = humidity + "%";
+    document.getElementById("wind").innerText = wind + " km/h";
+}
+
+// 🔍 Search
+document.getElementById("searchInput").addEventListener("change", function() {
+    updateWeather(this.value);
+});
+
+// 📍 State select
+document.getElementById("stateSelect").addEventListener("change", function() {
+    updateWeather(this.value);
+});
+</script>
+
+</body>
+</html>
